@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Currency Calculator</title>
+	</head>
+	<body>
+		<form action="/calculate" method="post">
+			<input type="number" name="amount" required>
+			
+			<br>
+			<label>From:</label>
+			<select name="fromCurrency">
+				<option value="USD">USD - Dollars</option>
+				<option value="INR">INR - Rupee</option>
+				<option value="GBP">GBP - Pound</option>
+			</select> 
+			
+			<br>
+			<label>To:</label>
+			<select name="toCurrency">
+				<option value="EUR">EUR - Euro</option>
+				<option value="YEN">JPY - Yen</option>
+				<option value="INR">INR - Rupee</option>
+			</select>
+		
+			<button type="submit">Convert</button>
+			
+		</form>
+		
+		<h2 th:if = "${finalAmount != null}">
+			Result: <span th:text="${finalAmount}"></span>
+		</h2>	
+	</body>
+</html>
